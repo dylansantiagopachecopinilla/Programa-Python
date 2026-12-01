@@ -1,0 +1,72 @@
+# Problema 2: Sistema de promociones para un restaurante
+#NOMBRE ESTUDIANTE: Dylan Santiago Pacheco Pinilla 
+# Matriz de productos
+# Formato: [Nombre, Categoria, Precio base]
+
+menu = [
+    ["Hamburguesa", "Platos principales", 25000],
+    ["Pizza", "Platos principales", 18000],
+    ["Limonada", "Bebidas", 8000],
+    ["Ensalada", "Entradas", 16000],
+    ["Pasta", "Platos principales", 30000],
+    ["Helado", "Postres", 9000]
+]
+
+# Constantes de la promocion
+CATEGORIA_OBJETIVO = "Platos principales"
+UMBRAL_PRECIO = 20000
+PORCENTAJE_DESCUENTO = 0.15
+
+
+# Funcion para calcular el precio final
+def calcular_precio_final(categoria, precio_base):
+
+    if categoria == CATEGORIA_OBJETIVO and precio_base > UMBRAL_PRECIO:
+
+        descuento = precio_base * PORCENTAJE_DESCUENTO
+        precio_final = precio_base - descuento
+
+    else:
+        precio_final = precio_base
+
+    return precio_final
+
+
+# Funcion principal para mostrar los resultados
+def mostrar_promociones():
+
+    print("==============================================")
+    print("       PROMOCIONES DEL RESTAURANTE")
+    print("==============================================")
+
+    print("Categoria objetivo:", CATEGORIA_OBJETIVO)
+    print("Umbral de precio: $", UMBRAL_PRECIO)
+    print("Descuento aplicado: 15%")
+    print("----------------------------------------------")
+
+    print("PRODUCTO          PRECIO BASE     PRECIO FINAL")
+    print("----------------------------------------------")
+
+    for producto in menu:
+
+        nombre = producto[0]
+        categoria = producto[1]
+        precio_base = producto[2]
+
+        precio_final = calcular_precio_final(
+            categoria,
+            precio_base
+        )
+
+        print(
+            f"{nombre:<18} "
+            f"${precio_base:<14,.0f} "
+            f"${precio_final:,.0f}"
+        )
+
+    print("----------------------------------------------")
+    print("Proceso finalizado correctamente.")
+
+
+# Ejecucion del programa
+mostrar_promociones()
